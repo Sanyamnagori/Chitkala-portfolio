@@ -261,9 +261,9 @@ export function TravelingSelfPage() {
             </pre>
           </div>
 
-          <div>
+          <div className="flex flex-col h-full min-h-0">
             <h2
-              className="font-[family-name:var(--font-cabinet)] font-medium"
+              className="font-[family-name:var(--font-cabinet)] font-medium shrink-0"
               style={{
                 color: gold,
                 fontSize: 'calc(39.56 / 1920 * 100cqw)',
@@ -272,44 +272,50 @@ export function TravelingSelfPage() {
             >
               Colours
             </h2>
-            {[
-              { bg: '#FFFFFF', hex: '#ffffff', name: 'White', color: '#000000' },
-              { bg: '#000000', hex: '#000000', name: 'Black', color: gold, border: true },
-              { bg: gold, hex: '#d7a340', name: 'Golden', color: '#000000' },
-            ].map((swatch, i) => (
-              <div
-                key={swatch.name}
-                className="flex justify-between"
-                style={{
-                  marginTop: i === 0 ? 'calc(49 / 1920 * 100cqw)' : 'calc(43 / 1920 * 100cqw)',
-                  height: 'calc(142 / 1920 * 100cqw)',
-                  backgroundColor: swatch.bg,
-                  border: swatch.border ? '1px solid #FFFFFF' : undefined,
-                  paddingLeft: 'calc(30 / 1920 * 100cqw)',
-                  paddingRight: 'calc(30 / 1920 * 100cqw)',
-                  alignItems: 'center',
-                }}
-              >
-                <span
-                  className="font-[family-name:var(--font-roboto)]"
+            <div
+              className="flex-1 flex flex-col justify-between min-h-0"
+              style={{
+                marginTop: 'calc(49 / 1920 * 100cqw)',
+                marginBottom: 'calc(8 / 1920 * 100cqw)',
+              }}
+            >
+              {[
+                { bg: '#FFFFFF', hex: '#ffffff', name: 'White', color: '#000000' },
+                { bg: '#000000', hex: '#000000', name: 'Black', color: gold, border: true },
+                { bg: gold, hex: '#d7a340', name: 'Golden', color: '#000000' },
+              ].map((swatch) => (
+                <div
+                  key={swatch.name}
+                  className="flex justify-between items-center"
                   style={{
-                    color: swatch.color,
-                    fontSize: 'calc(24.45 / 1920 * 100cqw)',
+                    height: '27.5%',
+                    backgroundColor: swatch.bg,
+                    border: swatch.border ? '1px solid #FFFFFF' : undefined,
+                    paddingLeft: 'calc(30 / 1920 * 100cqw)',
+                    paddingRight: 'calc(30 / 1920 * 100cqw)',
                   }}
                 >
-                  {swatch.hex}
-                </span>
-                <span
-                  className="font-[family-name:var(--font-roboto)] text-right"
-                  style={{
-                    color: swatch.color,
-                    fontSize: 'calc(24.45 / 1920 * 100cqw)',
-                  }}
-                >
-                  {swatch.name}
-                </span>
-              </div>
-            ))}
+                  <span
+                    className="font-[family-name:var(--font-roboto)]"
+                    style={{
+                      color: swatch.color,
+                      fontSize: 'calc(24.45 / 1920 * 100cqw)',
+                    }}
+                  >
+                    {swatch.hex}
+                  </span>
+                  <span
+                    className="font-[family-name:var(--font-roboto)] text-right"
+                    style={{
+                      color: swatch.color,
+                      fontSize: 'calc(24.45 / 1920 * 100cqw)',
+                    }}
+                  >
+                    {swatch.name}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 

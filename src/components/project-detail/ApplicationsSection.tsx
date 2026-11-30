@@ -13,40 +13,68 @@ export function ApplicationsSection({ banner, title }: Props) {
   const [progress, setProgress] = useState(0)
 
   useEffect(() => {
+    let targetProgress = 0
+    let currentProgress = 0
+    let animId: number | null = null
+
     const handleScroll = () => {
       if (!trackRef.current) return
       const rect = trackRef.current.getBoundingClientRect()
       const windowHeight = window.innerHeight
-      const totalScrollableDistance = rect.height - windowHeight
+      const navbarHeight = 60
+      const totalScrollableDistance = rect.height - (windowHeight - navbarHeight)
 
-      if (rect.top <= 0) {
-        const scrolled = Math.abs(rect.top)
-        // Complete the animation in one single scroll/gesture (~140px)
-        const scrollDistance = Math.min(totalScrollableDistance, 140)
-        const prg = Math.max(0, Math.min(1, scrolled / (scrollDistance || 1)))
-        setProgress(prg)
+      if (totalScrollableDistance <= 0) {
+        targetProgress = 1
+        return
+      }
+
+      // Track engagement starts when top meets navbar bottom (60px)
+      const scrolled = navbarHeight - rect.top
+
+      if (scrolled <= 0) {
+        targetProgress = 0
       } else {
-        setProgress(0)
+        const rawScrollRatio = Math.min(Math.max(scrolled / totalScrollableDistance, 0), 1)
+
+        // Snappy animation: completes in first 70% of scroll (~380-420px)
+        // Crisp lock: remaining 30% holds fully completed layout (~160-190px)
+        const animationPhase = 0.70
+        targetProgress = Math.min(rawScrollRatio / animationPhase, 1)
       }
     }
 
-    window.addEventListener('scroll', handleScroll, { passive: true })
+    const render = () => {
+      currentProgress += (targetProgress - currentProgress) * 0.25
+      if (Math.abs(targetProgress - currentProgress) < 0.001) {
+        currentProgress = targetProgress
+      }
+      setProgress(currentProgress)
+      animId = requestAnimationFrame(render)
+    }
+
     handleScroll()
-    return () => window.removeEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    animId = requestAnimationFrame(render)
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      if (animId !== null) cancelAnimationFrame(animId)
+    }
   }, [])
 
   // Helper linear interpolation
   const lerp = (a: number, b: number) => a + (b - a) * progress
 
   return (
-    <div ref={trackRef} className="relative w-full h-[115vh] bg-white mt-12">
-      {/* Sticky Viewport Container - Screen locks while scrolling */}
-      <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden bg-white">
-        <div className="relative mx-auto w-full max-w-[1760px] aspect-[14/10] lg:aspect-[16/9] max-h-[90vh] px-4">
+    <div ref={trackRef} className="relative w-full h-[155vh] bg-white mt-8">
+      {/* Sticky Viewport Container - Flush below the 60px fixed ProjectNavbar */}
+      <div className="sticky top-[60px] h-[calc(100vh-60px)] w-full flex flex-col items-center justify-start overflow-hidden bg-white pt-0">
+        <div className="relative mx-auto w-full max-w-[1760px] aspect-[14/10] lg:aspect-[16/9] max-h-[calc(100vh-60px)] px-4 lg:px-[80px]">
 
           {/* 1. Jacket */}
           <div
-            className="absolute overflow-hidden rounded-xl shadow-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="absolute overflow-hidden rounded-xl shadow-md"
             style={{
               left: `${lerp(12, 0)}%`,
               top: `${lerp(25, 0)}%`,
@@ -65,7 +93,7 @@ export function ApplicationsSection({ banner, title }: Props) {
 
           {/* 2. Mug */}
           <div
-            className="absolute overflow-hidden rounded-xl shadow-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="absolute overflow-hidden rounded-xl shadow-md"
             style={{
               left: `${lerp(34, 25.5)}%`,
               top: `${lerp(8, 0)}%`,
@@ -84,7 +112,7 @@ export function ApplicationsSection({ banner, title }: Props) {
 
           {/* 3. Sweater */}
           <div
-            className="absolute overflow-hidden rounded-xl shadow-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="absolute overflow-hidden rounded-xl shadow-md"
             style={{
               left: `${lerp(56, 51)}%`,
               top: `${lerp(16, 0)}%`,
@@ -103,7 +131,7 @@ export function ApplicationsSection({ banner, title }: Props) {
 
           {/* 4. Glass Bottle */}
           <div
-            className="absolute overflow-hidden rounded-xl shadow-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="absolute overflow-hidden rounded-xl shadow-md"
             style={{
               left: `${lerp(22, 76.5)}%`,
               top: `${lerp(64, 0)}%`,
@@ -122,10 +150,10 @@ export function ApplicationsSection({ banner, title }: Props) {
 
           {/* 5. Central Featured Black Tumbler */}
           <div
-            className="absolute overflow-hidden rounded-2xl shadow-2xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="absolute overflow-hidden rounded-2xl shadow-2xl"
             style={{
               left: `${lerp(35, 67.5)}%`,
-              top: `${lerp(15, 52)}%`,
+              top: `${lerp(15, 51)}%`,
               width: `${lerp(30, 32.5)}%`,
               height: `${lerp(64, 48)}%`,
               zIndex: progress < 0.5 ? 35 : 10,
@@ -140,10 +168,10 @@ export function ApplicationsSection({ banner, title }: Props) {
 
           {/* 6. Green Passport Cover (Floating Overlapping Upper-Left of Tumbler) */}
           <div
-            className="absolute transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="absolute"
             style={{
               left: `${lerp(20, 13)}%`,
-              top: `${lerp(10, 18)}%`,
+              top: `${lerp(10, 17)}%`,
               width: `${lerp(20, 16)}%`,
               transform: `rotate(${lerp(-15, -14)}deg)`,
               filter: 'drop-shadow(0 16px 28px rgba(0,0,0,0.35))',
@@ -159,10 +187,10 @@ export function ApplicationsSection({ banner, title }: Props) {
 
           {/* 7. Blue Baseball Cap (Floating Overlapping Upper-Right of Tumbler) */}
           <div
-            className="absolute transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="absolute"
             style={{
               left: `${lerp(54, 65)}%`,
-              top: `${lerp(8, 15)}%`,
+              top: `${lerp(8, 14)}%`,
               width: `${lerp(21, 17)}%`,
               transform: `rotate(${lerp(18, 15)}deg)`,
               filter: 'drop-shadow(0 16px 28px rgba(0,0,0,0.35))',
@@ -178,7 +206,7 @@ export function ApplicationsSection({ banner, title }: Props) {
 
           {/* 8. Gold Coin (Floating Overlapping Bottom-Right of Stack) */}
           <div
-            className="absolute transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="absolute"
             style={{
               left: `${lerp(68, 48)}%`,
               top: `${lerp(50, 15)}%`,
@@ -196,7 +224,7 @@ export function ApplicationsSection({ banner, title }: Props) {
           </div>
 
           {/* 9. Red Title "Travel AMore" (Fixed Centered Position in background behind photos) */}
-          <div className="absolute left-0 top-[40%] w-full flex items-center justify-center z-0 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+          <div className="absolute left-0 top-[39%] w-full flex items-center justify-center z-0">
             <h2
               className="font-[family-name:var(--font-cabinet)] font-bold text-[#a71714] tracking-tight text-center whitespace-nowrap"
               style={{ fontSize: 'clamp(29.04px, 5.082vw, 67.76px)' }}
@@ -207,10 +235,10 @@ export function ApplicationsSection({ banner, title }: Props) {
 
           {/* 10. Sunset Hands-Heart Photo (Tucked Bottom Left -> Wide Bottom Left) */}
           <div
-            className="absolute overflow-hidden rounded-2xl shadow-lg transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="absolute overflow-hidden rounded-2xl shadow-lg"
             style={{
               left: `${lerp(16, 0)}%`,
-              top: `${lerp(61, 52)}%`,
+              top: `${lerp(61, 51)}%`,
               width: `${lerp(26, 65)}%`,
               height: `${lerp(27, 48)}%`,
               transform: `rotate(${lerp(-8, 0)}deg)`,
