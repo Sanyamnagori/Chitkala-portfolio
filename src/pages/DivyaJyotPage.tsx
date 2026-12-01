@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Footer } from '../components/Footer'
 import { ProjectNavbar } from '../components/project-detail/ProjectNavbar'
+import { FounderTestimonialVideo } from '../components/project-detail/FounderTestimonialVideo'
 import { ProjectCard } from '../components/ProjectCard'
 import { projects } from '../data/projects'
 
@@ -422,6 +423,77 @@ export function DivyaJyotPage() {
           ))}
         </section>
       </div>
+
+      {/* Founder Testimonial Section */}
+      <section
+        className="mx-auto w-full max-w-[1920px] min-h-screen flex flex-col justify-center items-center py-28 md:py-36 lg:py-48"
+        style={{
+          paddingLeft: 'calc(80 / 1920 * 100%)',
+          paddingRight: 'calc(80 / 1920 * 100%)',
+        }}
+      >
+        <div className="w-full flex flex-col md:flex-row justify-center items-center gap-10 md:gap-14 lg:gap-20">
+          {/* Left: Testimonial Video */}
+          <div className="shrink-0 flex justify-center" style={{ width: '363px', maxWidth: '100%' }}>
+            <FounderTestimonialVideo
+              src="/assets/projects/divya-jyot/Divya%20Jyot_testimonial_Compressed.mp4"
+            />
+          </div>
+
+          {/* Right: Founder Profile Details */}
+          <div className="w-full md:flex-1 flex flex-col items-center text-center justify-center max-w-[860px]">
+            <h3
+              className="font-[family-name:var(--font-cabinet)] font-bold text-chitkala-red text-center"
+              style={{ fontSize: '43.56px' }}
+            >
+              Keval Savla
+            </h3>
+
+            <div className="mt-6 space-y-5 font-[family-name:var(--font-cabinet)] font-medium text-[#2D2D2D] leading-relaxed text-lg text-center w-full max-w-[860px]">
+              <p>
+                Introducing Keval Rajesh Savla, a Designated Partner at Divya Jyot Projects LLP,
+                <br className="hidden lg:inline" /> a real estate development firm focused on thoughtful development and lasting value.
+              </p>
+              <p>
+                Working with him on the brand identity, from logo design to the brand manual, has
+                <br className="hidden lg:inline" /> been a pleasure. It was rewarding to translate his vision into a distinctive visual
+                <br className="hidden lg:inline" /> identity.
+              </p>
+            </div>
+
+            {/* Social / Website Links */}
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-20 md:gap-28 font-[family-name:var(--font-cabinet)] font-medium text-lg md:text-xl text-[#2D2D2D]">
+              <a
+                href="https://www.instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="inline-flex items-center gap-3 hover:text-chitkala-red transition-colors"
+              >
+                <svg className="w-7 h-7 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" strokeWidth="2" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" strokeWidth="2" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </a>
+
+              <a
+                href="https://www.divyajyotprojects.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 hover:text-chitkala-red transition-colors"
+              >
+                <svg className="w-7 h-7 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" strokeWidth="2" />
+                  <line x1="2" y1="12" x2="22" y2="12" strokeWidth="2" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" strokeWidth="2" />
+                </svg>
+                <span>www.divyajyotprojects.in</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Next Projects Section */}
       {nextProjectsList.length > 0 && (

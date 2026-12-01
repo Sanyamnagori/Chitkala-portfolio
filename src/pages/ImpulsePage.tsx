@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Footer } from '../components/Footer'
+import { InteractivePhotoStack, type PhotoStackItem } from '../components/InteractivePhotoStack'
 import { ProjectNavbar } from '../components/project-detail/ProjectNavbar'
 import { ProjectCard } from '../components/ProjectCard'
 import { projects } from '../data/projects'
@@ -14,6 +15,58 @@ const ink = '#2D2D2D'
 const eventCopy = `Impulse New Delhi is a community-driven initiative focused on creating safe, inclusive spaces for the LGBTQIA+ community. The project centers around awareness, expression, and engagement — amplifying conversations around identity, health, and social acceptance.
 
 Through thoughtful visual storytelling, the design system brings together digital and on-ground communication — from campaigns and event creatives to social media and print — ensuring a cohesive, impactful, and community-first brand presence.`
+
+const vowsPhotoStackItems: PhotoStackItem[] = [
+  {
+    id: 'vows-logo',
+    src: `${a}/vows-logo.png`,
+    alt: 'Vows & Wows event identity logo',
+    caption: 'Vows & Wows — Event Identity',
+    isLogo: true,
+  },
+  {
+    id: 'vows-1',
+    src: `${a}/${encodeURI('Vows & Wows1.jpg')}`,
+    alt: 'Impulse Ki Doli photobooth frame at Vows & Wows',
+    caption: 'Impulse Ki Doli — Photobooth Installation',
+  },
+  {
+    id: 'vows-2',
+    src: `${a}/${encodeURI('Vows & Wows2.jpg')}`,
+    alt: 'Safe Sex awareness cutout at Vows & Wows',
+    caption: 'Safe Sex Awareness — Event Standee',
+  },
+  {
+    id: 'vows-3',
+    src: `${a}/${encodeURI('Vows & Wows3.jpg')}`,
+    alt: 'Trust and HIV testing awareness cutout at Vows & Wows',
+    caption: 'Trust & Testing — Campaign Cutout',
+  },
+  {
+    id: 'vows-4',
+    src: `${a}/${encodeURI('Vows & Wows4.jpg')}`,
+    alt: 'Guests posing with Vows & Wows custom props',
+    caption: 'Community Celebration — Custom Props',
+  },
+  {
+    id: 'vows-5',
+    src: `${a}/${encodeURI('Vows & Wows5.jpg')}`,
+    alt: 'Attendees posing inside the Impulse Ki Doli photobooth',
+    caption: 'Impulse Ki Doli — Event Moments',
+  },
+  {
+    id: 'vows-6',
+    src: `${a}/${encodeURI('Vows & Wows6.jpg')}`,
+    alt: 'Evening crowd gathered at Vows & Wows celebration',
+    caption: 'Vows & Wows — Evening Gathering',
+  },
+  {
+    id: 'vows-7',
+    src: `${a}/${encodeURI('Vows & Wows7.jpg')}`,
+    alt: 'Honeymoon Essentials checklist cutout display',
+    caption: 'Honeymoon Essentials — Event Collateral',
+  },
+]
 
 function Pos({
   l,
@@ -169,9 +222,14 @@ export function ImpulsePage() {
             All Events
           </T>
 
-          <Pos l={80} t={1505} w={747} h={512} className="rounded-[27px] bg-white" />
-          <Pos l={203} t={1560} w={501} h={402}>
-            <img src={`${a}/vows-logo.png`} alt="Vows and Wows" className="absolute inset-0 size-full object-cover" />
+          <Pos l={80} t={1495} w={747} h={532} className="flex items-center justify-center">
+            <InteractivePhotoStack
+              items={vowsPhotoStackItems}
+              ariaLabel="Vows & Wows photo stack — click to view next photo"
+              cardStyle={{ width: u(345) }}
+              captionWrapperStyle={{ marginTop: u(16), minHeight: u(28) }}
+              captionStyle={{ fontSize: u(18.5), color: ink }}
+            />
           </Pos>
           <T l={895} t={1524} w={239} h={48} color={red}>
             Vows & Wows

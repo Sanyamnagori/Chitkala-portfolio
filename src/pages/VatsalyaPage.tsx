@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Footer } from '../components/Footer'
 import { ProjectNavbar } from '../components/project-detail/ProjectNavbar'
+import { FounderTestimonialVideo } from '../components/project-detail/FounderTestimonialVideo'
 import { ProjectCard } from '../components/ProjectCard'
 import { projects } from '../data/projects'
 
@@ -11,6 +12,7 @@ const shadow = '4px 4px 10px 0px rgba(167, 23, 20, 0.5)'
 const red = '#E34234'
 const darkRed = '#A71714'
 const ink = '#2D2D2D'
+const USE_DEMO_GIF = true
 
 function Pos({
   l,
@@ -215,13 +217,20 @@ export function VatsalyaPage() {
       <ProjectNavbar />
 
       <div className="vi-page mx-auto w-full max-w-[1920px] bg-white">
-        <div className="relative w-full overflow-x-clip" style={{ height: u(9567) }}>
-          <Pos l={109} t={2189} w={1708} h={1721}>
-            <img src={`${a}/grid.svg`} alt="" width={1708} height={1721} className="block w-full" />
-          </Pos>
-          <Pos l={109} t={3910} w={1708} h={1721}>
-            <img src={`${a}/grid.svg`} alt="" width={1708} height={1721} className="block w-full" />
-          </Pos>
+        <div
+          className="relative w-full overflow-x-clip"
+          style={{ height: u(USE_DEMO_GIF ? 7021 : 9567) }}
+        >
+          {!USE_DEMO_GIF && (
+            <>
+              <Pos l={109} t={2189} w={1708} h={1721}>
+                <img src={`${a}/grid.svg`} alt="" width={1708} height={1721} className="block w-full" />
+              </Pos>
+              <Pos l={109} t={3910} w={1708} h={1721}>
+                <img src={`${a}/grid.svg`} alt="" width={1708} height={1721} className="block w-full" />
+              </Pos>
+            </>
+          )}
 
           <div className="absolute inset-x-0 top-0 w-full" style={{ height: u(720) }}>
             <FillImg src={`${a}/hero.png`} alt="Vatsalya International Pre school" />
@@ -282,9 +291,19 @@ Through thoughtful visual storytelling, the design system brings together digita
             Tap here for more...
           </T>
 
-          <Label l={1255.858} t={3227} w={242.085} h={67.054} deg={4.61} tw={239}>
-            Visiting Card
-          </Label>
+          {USE_DEMO_GIF ? (
+            <Pos l={0} t={2050} w={1920} h={1080}>
+              <img
+                src={`${a}/${encodeURI('Vatsalya DEMO.gif')}`}
+                alt="Vatsalya International Pre-School brand collateral demo"
+                className="block h-full w-full object-contain"
+              />
+            </Pos>
+          ) : (
+            <>
+              <Label l={1255.858} t={3227} w={242.085} h={67.054} deg={4.61} tw={239}>
+                Visiting Card
+              </Label>
           <Mock
             l={1071.837}
             t={2770}
@@ -479,18 +498,92 @@ Through thoughtful visual storytelling, the design system brings together digita
             opacity={0.3}
           />
 
-          <Label l={998.519} t={5469.794} w={437.336} h={79.429} deg={4.16} tw={435}>
-            House Theme Certificate
-          </Label>
+              <Label l={998.519} t={5469.794} w={437.336} h={79.429} deg={4.16} tw={435}>
+                House Theme Certificate
+              </Label>
+            </>
+          )}
 
-          <T l={80} t={5796} w={322} h={48} color={red}>
+          <T l={80} t={USE_DEMO_GIF ? 3250 : 5796} w={322} h={48} color={red}>
             Vatsalya Banners
           </T>
-          <T l={80} t={6855} w={322} h={48} color={red}>
+          <T l={80} t={USE_DEMO_GIF ? 4309 : 6855} w={322} h={48} color={red}>
             Social Media Posts
           </T>
         </div>
       </div>
+
+      {/* Founder Testimonial Section */}
+      <section
+        className="mx-auto w-full max-w-[1920px] min-h-screen flex flex-col justify-center items-center py-28 md:py-36 lg:py-48"
+        style={{
+          paddingLeft: 'calc(80 / 1920 * 100%)',
+          paddingRight: 'calc(80 / 1920 * 100%)',
+        }}
+      >
+        <div className="w-full flex flex-col md:flex-row justify-center items-center gap-10 md:gap-14 lg:gap-20">
+          {/* Left: Testimonial Video */}
+          <div className="shrink-0 flex justify-center" style={{ width: '363px', maxWidth: '100%' }}>
+            <FounderTestimonialVideo
+              src="/assets/projects/vatsalya/Vatsalya_testimonial_Compressed.mp4"
+            />
+          </div>
+
+          {/* Right: Founder Profile Details */}
+          <div className="w-full md:flex-1 flex flex-col items-center text-center justify-center max-w-[860px]">
+            <h3
+              className="font-[family-name:var(--font-cabinet)] font-bold text-chitkala-red text-center"
+              style={{ fontSize: '43.56px' }}
+            >
+              Dipali Gadhiya
+            </h3>
+
+            <div className="mt-6 space-y-5 font-[family-name:var(--font-cabinet)] font-medium text-[#2D2D2D] leading-relaxed text-lg text-center w-full max-w-[860px]">
+              <p>
+                Introducing Dipali Ma’am, founder of Vatsalya International Preschool, driven by a
+                <br className="hidden lg:inline" /> passion for nurturing young minds through joyful, activity-based learning. With over a
+                <br className="hidden lg:inline" /> decade of experience, she believes in making early learning meaningful &amp; engaging.
+              </p>
+              <p>
+                Working with her over the years has been a wonderful journey. From brand
+                <br className="hidden lg:inline" /> creatives and stationery to designing children&apos;s learning books, it has been a pleasure
+                <br className="hidden lg:inline" /> bringing her vision to life through thoughtful design.
+              </p>
+            </div>
+
+            {/* Social / Website Links */}
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-20 md:gap-28 font-[family-name:var(--font-cabinet)] font-medium text-lg md:text-xl text-[#2D2D2D]">
+              <a
+                href="https://www.instagram.com/dipali_vatsalya"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 hover:text-chitkala-red transition-colors"
+              >
+                <svg className="w-7 h-7 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" strokeWidth="2" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" strokeWidth="2" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+                <span>dipali_vatsalya</span>
+              </a>
+
+              <a
+                href="https://www.vatsalyapreschool.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 hover:text-chitkala-red transition-colors"
+              >
+                <svg className="w-7 h-7 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" strokeWidth="2" />
+                  <line x1="2" y1="12" x2="22" y2="12" strokeWidth="2" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" strokeWidth="2" />
+                </svg>
+                <span>www.vatsalyapreschool.in</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {nextProjectsList.length > 0 && (
         <section className="mx-auto mt-24 mb-16 max-w-[1400px] px-8">

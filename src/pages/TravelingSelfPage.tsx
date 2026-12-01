@@ -337,27 +337,40 @@ export function TravelingSelfPage() {
             The Challenge
           </h2>
           <div
-            className="font-[family-name:var(--font-cabinet)] font-medium text-white whitespace-pre-line"
+            className="font-[family-name:var(--font-cabinet)] font-medium text-white"
             style={{
               marginTop: 'calc(40 / 1920 * 100cqw)',
-              maxWidth: 'calc(795 / 1920 * 100cqw)',
+              maxWidth: 'calc(1640 / 1920 * 100cqw)',
               fontSize: 'calc(24.45 / 1920 * 100cqw)',
               lineHeight: 1.45,
             }}
           >
-            {`How do you design for something that cannot be seen?
+            <p>How do you design for something that cannot be seen?</p>
 
-  -  How do you visualize introspection?
-  -  How do you avoid the clichés of travel design?
-  -  How do you create an experience that feels quiet, yet powerful?
+            <ul className="list-disc pl-[1.4em] my-[1.1em] space-y-[0.2em]">
+              <li>How do you visualize introspection?</li>
+              <li>How do you avoid the clichés of travel design?</li>
+              <li>How do you create an experience that feels quiet, yet powerful?</li>
+            </ul>
 
-The goal was to move away from visual noise and towards emotional clarity.`}
+            <p>The goal was to move away from visual noise and towards emotional clarity.</p>
+
+            <p style={{ marginTop: 'calc(56 / 1920 * 100cqw)' }}>
+              The challenge was to translate an intangible journey of self-discovery into a tangible
+              editorial experience. How do you capture introspection without falling back on
+              conventional travel imagery? The design called for a fine balance between understated
+              luxury and emotional depth, using considered typography, refined compositions,
+              thoughtful imagery, and purposeful whitespace. Every element needed to feel intentional,
+              creating a visual language that was sophisticated yet restrained, allowing the story to
+              unfold naturally while inviting readers to pause, reflect, and look beyond the
+              destinations.
+            </p>
           </div>
 
           <h2
             className="font-[family-name:var(--font-cabinet)] font-medium"
             style={{
-              marginTop: 'calc(299 / 1920 * 100cqw)',
+              marginTop: 'calc(148 / 1920 * 100cqw)',
               color: gold,
               fontSize: 'calc(39.56 / 1920 * 100cqw)',
               lineHeight: 1.21,
@@ -507,17 +520,16 @@ The goal was to move away from visual noise and towards emotional clarity.`}
 
               {/* Social / Website Links */}
               <div
-                className="mt-8 flex flex-wrap items-center justify-center gap-8 font-[family-name:var(--font-cabinet)] font-medium text-white"
-                style={{ fontSize: 'calc(20 / 1920 * 100cqw)' }}
+                className="mt-10 flex flex-wrap items-center justify-center gap-20 md:gap-28 font-[family-name:var(--font-cabinet)] font-medium text-lg md:text-xl text-white"
               >
                 <a
                   href="https://instagram.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:opacity-80 transition-opacity"
+                  className="inline-flex items-center gap-3 hover:opacity-80 transition-opacity"
                   style={{ color: gold }}
                 >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" strokeWidth="2" />
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" strokeWidth="2" />
                     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" strokeWidth="2" strokeLinecap="round" />
@@ -529,13 +541,13 @@ The goal was to move away from visual noise and towards emotional clarity.`}
                   href="https://thetravelingself.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:opacity-80 transition-opacity"
+                  className="inline-flex items-center gap-3 hover:opacity-80 transition-opacity"
                   style={{ color: gold }}
                 >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <circle cx="12" cy="12" r="10" strokeWidth="2" />
                     <line x1="2" y1="12" x2="22" y2="12" strokeWidth="2" />
-                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z" strokeWidth="2" />
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" strokeWidth="2" />
                   </svg>
                   <span>www.thetravelingself.com</span>
                 </a>
