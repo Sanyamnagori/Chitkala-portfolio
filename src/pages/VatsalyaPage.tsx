@@ -219,7 +219,7 @@ export function VatsalyaPage() {
       <div className="vi-page mx-auto w-full max-w-[1920px] bg-white">
         <div
           className="relative w-full overflow-x-clip"
-          style={{ height: u(USE_DEMO_GIF ? 7021 : 9567) }}
+          style={{ height: u(USE_DEMO_GIF ? 5280 : 7826) }}
         >
           {!USE_DEMO_GIF && (
             <>
@@ -507,9 +507,32 @@ Through thoughtful visual storytelling, the design system brings together digita
           <T l={80} t={USE_DEMO_GIF ? 3250 : 5796} w={322} h={48} color={red}>
             Vatsalya Banners
           </T>
-          <T l={80} t={USE_DEMO_GIF ? 4309 : 6855} w={322} h={48} color={red}>
+          <Pos l={240} t={USE_DEMO_GIF ? 3334 : 5880} w={1440} h={810}>
+            <video
+              src={`${a}/${encodeURI('Vatsalya Banner-720p.mp4')}`}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              className="block h-full w-full object-cover"
+            />
+          </Pos>
+
+          <T l={80} t={USE_DEMO_GIF ? 4280 : 6826} w={322} h={48} color={red}>
             Social Media Posts
           </T>
+          <Pos l={240} t={USE_DEMO_GIF ? 4364 : 6910} w={1440} h={810}>
+            <video
+              src={`${a}/${encodeURI('Instagram post.mp4')}`}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              className="block h-full w-full object-cover"
+            />
+          </Pos>
         </div>
       </div>
 
