@@ -193,13 +193,7 @@ export function ImpulsePage() {
             />
           </div>
 
-          <Link
-            to="/"
-            className="absolute z-10 font-[family-name:var(--font-cabinet)] font-medium text-white transition-opacity hover:opacity-70"
-            style={{ left: u(80), top: u(87), width: u(378), fontSize: u(39.56), lineHeight: 'normal' }}
-          >
-            {'< Go Back'}
-          </Link>
+          
 
           <T l={80} t={622} w={512} h={78} size={64} color="#FFFFFF" bold nowrap>
             Impulse New Delhi
