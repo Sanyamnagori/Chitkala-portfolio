@@ -1,8 +1,11 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Footer } from '../components/Footer'
 import { ProjectNavbar } from '../components/project-detail/ProjectNavbar'
 import { IssuesScrollSection } from '../components/project-detail/IssuesScrollSection'
 import { FounderTestimonialVideo } from '../components/project-detail/FounderTestimonialVideo'
+import { ProjectCard } from '../components/ProjectCard'
+import { projects } from '../data/projects'
 
 const assets = '/assets/projects/traveling-self'
 const gold = '#D7A340'
@@ -13,6 +16,15 @@ Vv      Ww  Xx     Yy      Zz
 1234567890!@#$%^&*()`
 
 export function TravelingSelfPage() {
+  const [activeNextCard, setActiveNextCard] = useState<string | null>(null)
+  const currentSlug = 'traveling-self'
+  const currentIndex = projects.findIndex((p) => p.id === currentSlug)
+  const otherProjects = projects.filter((p) => p.id !== currentSlug)
+  const nextProjectsList = [
+    projects[(currentIndex + 1) % projects.length] ?? otherProjects[0],
+    projects[(currentIndex + 2) % projects.length] ?? otherProjects[1],
+  ].filter((p): p is (typeof projects)[0] => Boolean(p && p.id !== currentSlug))
+
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
@@ -452,12 +464,9 @@ export function TravelingSelfPage() {
             All visuals in this video were created with the help of AI.
           </p>
           <div
-            className="relative overflow-hidden"
+            className="relative w-full overflow-hidden bg-black"
             style={{
               marginTop: 'calc(49 / 1920 * 100cqw)',
-              width: '100%',
-              height: 'calc(855 / 1920 * 100cqw)',
-              backgroundColor: gold,
             }}
           >
             <video
@@ -467,7 +476,7 @@ export function TravelingSelfPage() {
               loop
               controls
               playsInline
-              className="h-full w-full object-cover"
+              className="block w-full h-auto"
             />
           </div>
         </section>
@@ -557,7 +566,57 @@ export function TravelingSelfPage() {
         </section>
       </div>
 
-      <Footer showDivider={false} />
+      <div className="w-full bg-white pt-16">
+        {nextProjectsList.length > 0 && (
+          <section className="mx-auto w-full max-w-[1920px] px-8 md:px-[calc(80/1920*100%)]">
+            <div className="w-full border-t-2 border-chitkala-red pt-6 mb-8 flex justify-between items-center">
+              <h4
+                className="font-[family-name:var(--font-cabinet)] font-bold text-chitkala-red uppercase tracking-wider"
+                style={{ fontSize: '29.04px' }}
+              >
+                NEXT PROJECT
+              </h4>
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2 border border-chitkala-red bg-white px-5 py-2 rounded-full font-[family-name:var(--font-cabinet)] font-bold text-chitkala-red uppercase tracking-wider hover:bg-chitkala-red hover:text-white transition-all duration-200 text-sm md:text-base shadow-xs"
+              >
+                <span>VIEW ALL</span>
+                <span className="text-lg leading-none">+</span>
+              </Link>
+            </div>
+
+            <div className="flex flex-col md:flex-row gap-5 w-full items-stretch">
+              {nextProjectsList.map((project) => {
+                const isHovered = activeNextCard === project.id
+                const isSiblingHovered =
+                  activeNextCard !== null &&
+                  activeNextCard !== project.id &&
+                  nextProjectsList.some((p) => p.id === activeNextCard)
+
+                let flexClass = 'flex-1'
+                if (isHovered) flexClass = 'md:flex-[1.35] flex-1'
+                else if (isSiblingHovered) flexClass = 'md:flex-[0.65] flex-1'
+
+                return (
+                  <div
+                    key={project.id}
+                    className={`w-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${flexClass}`}
+                  >
+                    <ProjectCard
+                      project={project}
+                      isHovered={isHovered}
+                      onMouseEnter={() => setActiveNextCard(project.id)}
+                      onMouseLeave={() => setActiveNextCard(null)}
+                    />
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        )}
+
+        <Footer />
+      </div>
     </div>
   )
 }

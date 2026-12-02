@@ -17,6 +17,7 @@ export interface PhotoStackItem {
 export interface InteractivePhotoStackProps {
   items: PhotoStackItem[]
   className?: string
+  aspectClassName?: string
   cardClassName?: string
   cardStyle?: CSSProperties
   captionClassName?: string
@@ -69,6 +70,7 @@ function getPoseForItem(itemIndex: number, depth: number, total: number): SlotPo
 export function InteractivePhotoStack({
   items,
   className = '',
+  aspectClassName = 'aspect-[4/5]',
   cardClassName = '',
   cardStyle,
   captionClassName = '',
@@ -297,7 +299,7 @@ export function InteractivePhotoStack({
         aria-label={`${ariaLabel}. Currently showing: ${activeItem.caption}`}
         onClick={cycleNext}
         onKeyDown={handleKeyDown}
-        className={`relative aspect-[4/5] w-[220px] sm:w-[270px] md:w-[320px] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#E34234]/60 focus-visible:ring-offset-4 rounded-[10px] ${cardClassName}`}
+        className={`relative ${aspectClassName} w-[220px] sm:w-[270px] md:w-[320px] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#E34234]/60 focus-visible:ring-offset-4 rounded-[10px] ${cardClassName}`}
         style={cardStyle}
       >
         {items.map((item, idx) => (

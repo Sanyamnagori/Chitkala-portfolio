@@ -12,7 +12,7 @@ const shadow = '4px 4px 10px 0px rgba(167, 23, 20, 0.5)'
 const red = '#E34234'
 const darkRed = '#A71714'
 const ink = '#2D2D2D'
-const USE_DEMO_GIF = true
+const USE_DEMO_GIF = false
 
 function Pos({
   l,
@@ -219,7 +219,7 @@ export function VatsalyaPage() {
       <div className="vi-page mx-auto w-full max-w-[1920px] bg-white">
         <div
           className="relative w-full overflow-x-clip"
-          style={{ height: u(USE_DEMO_GIF ? 5280 : 7826) }}
+          style={{ height: u(USE_DEMO_GIF ? 5654 : 8200) }}
         >
           {!USE_DEMO_GIF && (
             <>
@@ -269,27 +269,28 @@ export function VatsalyaPage() {
             Support
           </T>
 
-          <T l={80} t={1368} w={173} h={48} color={red}>
-            All Events
-          </T>
-          <Pos l={80} t={1505} w={747} h={512} className="overflow-hidden rounded-[27px] bg-white" />
-          <Pos l={203} t={1560} w={501} h={402}>
-            <FillImg src={`${a}/vows-logo.png`} alt="Vows and Wows" />
-          </Pos>
-          <T l={895} t={1524} w={239} h={48} color={red}>
-            Vows & Wows
-          </T>
-          <p
-            className="absolute font-[family-name:var(--font-cabinet)] font-medium leading-normal text-[#2D2D2D] text-justify whitespace-pre-wrap"
-            style={{ left: u(895), top: u(1639), width: u(750), height: u(299), fontSize: u(24.45) }}
+          <div
+            className="absolute font-[family-name:var(--font-cabinet)] font-medium text-[#2D2D2D] text-justify"
+            style={{ left: u(80), top: u(1440), width: u(1380), fontSize: u(24.45), lineHeight: 1.4 }}
           >
-            {`Impulse New Delhi is a community-driven initiative focused on creating safe, inclusive spaces for the LGBTQIA+ community. The project centers around awareness, expression, and engagement — amplifying conversations around identity, health, and social acceptance.
-
-Through thoughtful visual storytelling, the design system brings together digital and on-ground communication — from campaigns and event creatives to social media and print — ensuring a cohesive, impactful, and community-first brand presence.`}
-          </p>
-          <T l={895} t={1950} w={343} h={48} color={darkRed}>
-            Tap here for more...
-          </T>
+            <p className="font-bold text-left">
+              A Little Bit of Everything, A Whole Lot of Creativity!
+            </p>
+            <p style={{ marginTop: u(24) }}>
+              Our association with Vatsalya has been a journey of bringing little ideas to life
+              through thoughtful design and playful storytelling. From banners, stationery and
+              social media creatives to children&apos;s learning books and other brand collaterals,
+              we&apos;ve worked across different touchpoints to build a consistent visual world for
+              the preschool.
+            </p>
+            <p style={{ marginTop: u(24) }}>
+              And, of course, Roary the tiger has been a special part of this journey! From
+              appearing across creatives to adding his charm to the brand&apos;s communication, he
+              helps bring everything together. Our approach has been to keep the designs colourful,
+              engaging and full of personality, while making sure every piece feels unmistakably
+              Vatsalya.
+            </p>
+          </div>
 
           {USE_DEMO_GIF ? (
             <Pos l={0} t={2050} w={1920} h={1080}>
@@ -304,95 +305,67 @@ Through thoughtful visual storytelling, the design system brings together digita
               <Label l={1255.858} t={3227} w={242.085} h={67.054} deg={4.61} tw={239}>
                 Visiting Card
               </Label>
-          <Mock
-            l={1071.837}
-            t={2770}
-            w={735.559}
-            h={476.221}
-            iw={704}
-            ih={421}
-            deg={4.61}
-            src={`${a}/visiting-card.png`}
-            alt="Visiting Card"
-          />
+          <Pos l={1071.837} t={2770} w={735.559} h={476.221} className="flex items-center justify-center">
+            <img
+              src={`${a}/VC.gif`}
+              alt="Visiting Card"
+              className="block w-full h-auto"
+              style={{ filter: 'drop-shadow(4px 4px 10px rgba(167, 23, 20, 0.5))' }}
+            />
+          </Pos>
           <Label l={628} t={2779.208} w={242.085} h={67.054} deg={-4.61} tw={239}>
             Envelope
           </Label>
-          <Mock
-            l={184}
-            t={4283.499}
-            w={822.354}
-            h={627.14}
-            iw={779.358}
-            ih={566.333}
-            deg={-4.61}
-            src={`${a}/space-certificate.png`}
-            alt="Space Theme Certificate"
-          />
+          <Pos l={184} t={4283.499} w={822.354} h={627.14} className="flex items-center justify-center">
+            <img
+              src={`${a}/Space-theme-certificate.gif`}
+              alt="Space Theme Certificate"
+              className="block w-full h-auto"
+              style={{ filter: 'drop-shadow(4px 4px 10px rgba(167, 23, 20, 0.5))' }}
+            />
+          </Pos>
           <Label l={422} t={4890.963} w={437.451} h={82.807} deg={-4.61} tw={435}>
             Space Theme Certificate
           </Label>
-          <Mock
-            l={365.536}
-            t={3267.67}
-            w={670.464}
-            h={551.946}
-            iw={613.018}
-            ih={475.038}
-            deg={-7.6}
-            src={`${a}/open-trifold.png`}
-            alt="Open trifold brochure"
-          />
-          <Mock
-            l={178}
-            t={2310.73}
-            w={1024.798}
-            h={526.281}
-            iw={992}
-            ih={448}
-            deg={-4.61}
-            src={`${a}/envelope.png`}
-            alt="Envelope"
-          />
-          <Mock
-            l={397.15}
-            t={3099}
-            w={422.334}
-            h={613.428}
-            iw={243.023}
-            ih={564.262}
-            deg={20.13}
-            src={`${a}/trifold.png`}
-            alt="Trifold brochure"
-          />
+          <Pos l={365.536} t={3267.67} w={670.464} h={551.946} className="flex items-center justify-center">
+            <img
+              src={`${a}/open-Trifold.gif`}
+              alt="Open trifold brochure"
+              className="block w-full h-auto"
+              style={{ filter: 'drop-shadow(4px 4px 10px rgba(167, 23, 20, 0.5))' }}
+            />
+          </Pos>
+          <Pos l={178} t={2265} w={1024.798} h={618} className="flex items-center justify-center">
+            <img
+              src={`${a}/Envolope.gif`}
+              alt="Envelope"
+              className="block w-full h-auto"
+              style={{ filter: 'drop-shadow(4px 4px 10px rgba(167, 23, 20, 0.5))' }}
+            />
+          </Pos>
+          
           <Label l={595} t={3774.545} w={299.7} h={69.418} deg={-4.16} tw={297}>
             Trifold brochure
           </Label>
-          <Mock
-            l={1002.945}
-            t={3635}
-            w={826.874}
-            h={647.458}
-            iw={786}
-            ih={592}
-            deg={4.16}
-            src={`${a}/birthday-card.png`}
-            alt="Birthday Card"
-          />
+          <Pos l={1002.945} t={3635} w={826.874} h={647.458} className="flex items-center justify-center">
+            <img
+              src={`${a}/Birthday-Theme-Card.gif`}
+              alt="Birthday Card"
+              className="block w-full h-auto"
+              style={{ filter: 'drop-shadow(4px 4px 10px rgba(167, 23, 20, 0.5))' }}
+            />
+          </Pos>
           <Label l={1259.919} t={4296.729} w={299.7} h={69.418} deg={4.16} tw={297}>
             Birthday Card
           </Label>
-          <Mock
-            l={871.22}
-            t={4851}
-            w={855.072}
-            h={639.588}
-            iw={815}
-            ih={582}
-            deg={4.16}
-            src={`${a}/house-certificate.png`}
-            alt="House Theme Certificate"
-          />
+          <Pos l={871.22} t={4851} w={855.072} h={639.588} className="flex items-center justify-center">
+            <img
+              src={`${a}/House-Theme-Certificate.gif`}
+              alt="House Theme Certificate"
+              className="block w-full h-auto"
+              style={{ filter: 'drop-shadow(4px 4px 10px rgba(167, 23, 20, 0.5))' }}
+            />
+          </Pos>
 
           <Pos l={178} t={5064} w={358} h={607} className="opacity-30">
             <FillImg src={`${a}/tree.png`} alt="" />
@@ -507,7 +480,7 @@ Through thoughtful visual storytelling, the design system brings together digita
           <T l={80} t={USE_DEMO_GIF ? 3250 : 5796} w={322} h={48} color={red}>
             Vatsalya Banners
           </T>
-          <Pos l={240} t={USE_DEMO_GIF ? 3334 : 5880} w={1440} h={810}>
+          <Pos l={80} t={USE_DEMO_GIF ? 3334 : 5880} w={1760} className="bg-black">
             <video
               src={`${a}/${encodeURI('Vatsalya Banner-720p.mp4')}`}
               autoPlay
@@ -515,14 +488,14 @@ Through thoughtful visual storytelling, the design system brings together digita
               muted
               playsInline
               preload="auto"
-              className="block h-full w-full object-cover"
+              className="block h-auto w-full"
             />
           </Pos>
 
-          <T l={80} t={USE_DEMO_GIF ? 4280 : 6826} w={322} h={48} color={red}>
+          <T l={80} t={USE_DEMO_GIF ? 4454 : 7000} w={322} h={48} color={red}>
             Social Media Posts
           </T>
-          <Pos l={240} t={USE_DEMO_GIF ? 4364 : 6910} w={1440} h={810}>
+          <Pos l={80} t={USE_DEMO_GIF ? 4538 : 7084} w={1760} className="bg-black">
             <video
               src={`${a}/${encodeURI('Instagram post.mp4')}`}
               autoPlay
@@ -530,7 +503,7 @@ Through thoughtful visual storytelling, the design system brings together digita
               muted
               playsInline
               preload="auto"
-              className="block h-full w-full object-cover"
+              className="block h-auto w-full"
             />
           </Pos>
         </div>

@@ -461,22 +461,8 @@ export function DivyaJyotPage() {
               </p>
             </div>
 
-            {/* Social / Website Links */}
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-20 md:gap-28 font-[family-name:var(--font-cabinet)] font-medium text-lg md:text-xl text-[#2D2D2D]">
-              <a
-                href="https://www.instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="inline-flex items-center gap-3 hover:text-chitkala-red transition-colors"
-              >
-                <svg className="w-7 h-7 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" strokeWidth="2" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" strokeWidth="2" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" strokeWidth="2" strokeLinecap="round" />
-                </svg>
-              </a>
-
+            {/* Website Link */}
+            <div className="mt-10 flex items-center justify-center font-[family-name:var(--font-cabinet)] font-medium text-lg md:text-xl text-[#2D2D2D]">
               <a
                 href="https://www.divyajyotprojects.in"
                 target="_blank"

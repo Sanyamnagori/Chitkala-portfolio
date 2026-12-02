@@ -19,11 +19,11 @@ export function Footer({ showDivider = true }: FooterProps) {
 
           <Link to="/" className="inline-block transition-opacity hover:opacity-90">
             <img
-              src="/assets/logo-footer.svg"
-              alt="Chitkala"
+              src={`/assets/${encodeURI('Studio Chitkala Wordmark with tagline(vermilion color).png')}`}
+              alt="Studio Chitkala — Where Thought Finds Form"
               width={300}
-              height={100}
-              className="responsive-footer-logo"
+              height={133}
+              className="responsive-footer-logo object-contain"
             />
           </Link>
 

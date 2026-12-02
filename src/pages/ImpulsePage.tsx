@@ -143,14 +143,25 @@ function T({
   )
 }
 
-function EventCopy({ l, t }: { l: number; t: number }) {
+function EventCopy({
+  l,
+  t,
+  heading,
+  copy = eventCopy,
+}: {
+  l: number
+  t: number
+  heading?: string
+  copy?: string
+}) {
   return (
-    <p
+    <div
       className="absolute font-[family-name:var(--font-cabinet)] font-medium leading-normal text-[#2D2D2D] text-justify whitespace-pre-wrap"
-      style={{ left: u(l), top: u(t), width: u(750), height: u(299), fontSize: u(24.45) }}
+      style={{ left: u(l), top: u(t), width: u(750), fontSize: u(24.45) }}
     >
-      {eventCopy}
-    </p>
+      {heading && <p className="font-bold text-left">{heading}</p>}
+      <p>{copy}</p>
+    </div>
   )
 }
 
@@ -226,7 +237,8 @@ export function ImpulsePage() {
             <InteractivePhotoStack
               items={vowsPhotoStackItems}
               ariaLabel="Vows & Wows photo stack — click to view next photo"
-              cardStyle={{ width: u(345) }}
+              aspectClassName="aspect-[3/2]"
+              cardStyle={{ width: u(600) }}
               captionWrapperStyle={{ marginTop: u(16), minHeight: u(28) }}
               captionStyle={{ fontSize: u(18.5), color: ink }}
             />
@@ -234,18 +246,27 @@ export function ImpulsePage() {
           <T l={895} t={1524} w={239} h={48} color={red}>
             Vows & Wows
           </T>
-          <EventCopy l={895} t={1639} />
-          <T l={895} t={1950} w={343} h={48} color={darkRed}>
-            Tap here for more...
-          </T>
+          <EventCopy
+            l={895}
+            t={1620}
+            heading="Vows & Wows – 12 Years of Impulse"
+            copy={`Impulse brought the name and theme; we brought the celebrations to life! Rooted in Indian traditions and dressed in festive charm, Vows & Wows became a complete visual experience crafted by Studio Chitkala. From conceptualising the event identity and designing the logo, invitations, banners and standees to creating playful cutouts and a bespoke doli-inspired photo station, we took the theme from an idea   to   an   experience ,  giving   every   little   detail  its   own  festive   touch.
 
-          <T l={270} t={2096} w={272} h={48} color={red}>
+A celebration of 12 years, wrapped in tradition, creativity and plenty of wows. Here's to many more!`}
+          />
+
+          <T l={80} t={2096} w={272} h={48} color={red}>
             Snow Much Fun
           </T>
-          <EventCopy l={270} t={2211} />
-          <T l={270} t={2522} w={343} h={48} color={darkRed}>
-            Tap here for more...
-          </T>
+          <EventCopy
+            l={80}
+            t={2192}
+            heading="Snow Much Fun – A Winter Celebration"
+            copy={`Snow Much Fun was all about festive cheer, playful details and a little Christmas magic. Studio Chitkala took the concept from idea to experience, creating the event's visual identity and bringing it together through vibrant illustrations, playful typography and a lively festive aesthetic. From the main event artwork to the 8×8 ft banner, every detail was designed to make the celebration feel as fun as its name.
+
+A little snow, a lot of colour and plenty of festive spirit!`}
+          />
+
           <Pos l={1261} t={2116} w={401} h={434}>
             <img
               src={`${a}/snow-much-fun.png`}
@@ -265,18 +286,27 @@ export function ImpulsePage() {
           <T l={895} t={2668} w={302} h={48} color={red}>
             Condom Connect
           </T>
-          <EventCopy l={895} t={2783} />
-          <T l={895} t={3094} w={343} h={48} color={darkRed}>
-            Tap here for more...
-          </T>
+          <EventCopy
+            l={895}
+            t={2764}
+            heading="Condom Connect – An International Condom Day Event"
+            copy={`Breaking the awkwardness, one conversation at a time! Condom Connect was designed as an engaging, youth-friendly event around sexual health awareness and safe practices. Studio Chitkala brought the concept to life with a playful visual identity, bold typography, colourful illustrations and an energetic event creative that made an important conversation feel more approachable.
 
-          <T l={270} t={3240} w={239} h={48} color={red}>
+Because some conversations deserve the spotlight, not the silence!`}
+          />
+
+          <T l={80} t={3240} w={239} h={48} color={red}>
             Espresso
           </T>
-          <EventCopy l={270} t={3355} />
-          <T l={270} t={3666} w={343} h={48} color={darkRed}>
-            Tap here for more...
-          </T>
+          <EventCopy
+            l={80}
+            t={3336}
+            heading="Espresso – The Saga of Tales"
+            copy={`A stage, a story and voices that deserve to be heard! Espresso – The Saga of Tales was a theatre celebration presented by Impulse New Delhi in collaboration with Sukhmanch Theatre, centred around IDAHOBIT: Voices. Pride. Theatre. Studio Chitkala brought the event's identity to life through expressive illustrations, bold typography and vibrant visuals celebrating queer stories, representation and self-expression.
+
+From the first announcement to the final visual details, we made sure the spotlight was right where it belonged – on the stories that matter.`}
+          />
+          
           <Pos l={1088} t={3221} w={747} h={512} className="rounded-[27px] bg-white" />
           <Pos l={1261} t={3276} w={401} h={403}>
             <img src={`${a}/espresso.png`} alt="Espresso" className="absolute inset-0 size-full object-cover" />
@@ -290,10 +320,7 @@ export function ImpulsePage() {
             Baatein
           </T>
           <EventCopy l={895} t={3927} />
-          <T l={895} t={4238} w={343} h={48} color={darkRed}>
-            Tap here for more...
-          </T>
-
+          
           <Pos l={80} t={4425} w={1760} h={860}>
             {[
               { l: 0, t: 0, w: 560, h: 580 },
