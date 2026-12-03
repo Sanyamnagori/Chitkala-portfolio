@@ -219,7 +219,7 @@ export function VatsalyaPage() {
       <div className="vi-page mx-auto w-full max-w-[1920px] bg-white">
         <div
           className="relative w-full overflow-x-clip"
-          style={{ height: u(USE_DEMO_GIF ? 5654 : 8200) }}
+          style={{ height: u(USE_DEMO_GIF ? 5866 : 8412) }}
         >
           {!USE_DEMO_GIF && (
             <>
@@ -480,7 +480,23 @@ export function VatsalyaPage() {
           <T l={80} t={USE_DEMO_GIF ? 3250 : 5796} w={322} h={48} color={red}>
             Vatsalya Banners
           </T>
-          <Pos l={80} t={USE_DEMO_GIF ? 3334 : 5880} w={1760} className="bg-black">
+          <p
+            className="absolute font-[family-name:var(--font-cabinet)] font-medium leading-normal text-justify"
+            style={{
+              left: u(80),
+              top: u(USE_DEMO_GIF ? 3326 : 5872),
+              width: u(1200),
+              fontSize: u(24.45),
+              color: ink,
+              wordSpacing: '0.08em',
+            }}
+          >
+            From Quiz Kids and Sports Day to Roary&apos;s Lab, we designed banners that turn school
+            announcements into little celebrations. With playful illustrations, bold typography and
+            Roary leading the way, every banner gets its own personality while staying true to
+            Vatsalya&apos;s visual world.
+          </p>
+          <Pos l={80} t={USE_DEMO_GIF ? 3466 : 6012} w={1760} className="bg-black">
             <video
               src={`${a}/${encodeURI('Vatsalya Banner-720p.mp4')}`}
               autoPlay
@@ -492,10 +508,26 @@ export function VatsalyaPage() {
             />
           </Pos>
 
-          <T l={80} t={USE_DEMO_GIF ? 4454 : 7000} w={322} h={48} color={red}>
+          <T l={80} t={USE_DEMO_GIF ? 4586 : 7132} w={322} h={48} color={red}>
             Social Media Posts
           </T>
-          <Pos l={80} t={USE_DEMO_GIF ? 4538 : 7084} w={1760} className="bg-black">
+          <p
+            className="absolute font-[family-name:var(--font-cabinet)] font-medium leading-normal text-justify"
+            style={{
+              left: u(80),
+              top: u(USE_DEMO_GIF ? 4662 : 7208),
+              width: u(1200),
+              fontSize: u(24.45),
+              color: ink,
+              wordSpacing: '0.08em',
+            }}
+          >
+            We brought Vatsalya&apos;s everyday moments, festivals and celebrations to life through
+            social media creatives. Keeping Roary at the heart of the designs, we played with
+            colours, illustrations and layouts to make every post feel like a part of the same happy
+            little world.
+          </p>
+          <Pos l={80} t={USE_DEMO_GIF ? 4802 : 7348} w={1760} className="bg-black">
             <video
               src={`${a}/${encodeURI('Instagram post.mp4')}`}
               autoPlay
