@@ -54,6 +54,7 @@ function Rot({
   h,
   deg,
   flipY,
+  className = '',
   children,
 }: {
   l: number
@@ -62,10 +63,11 @@ function Rot({
   h: number
   deg: number
   flipY?: boolean
+  className?: string
   children: ReactNode
 }) {
   return (
-    <Pos l={l} t={t} w={w} h={h} className="flex items-center justify-center">
+    <Pos l={l} t={t} w={w} h={h} className={`flex items-center justify-center ${className}`}>
       <div
         className="flex-none"
         style={{
@@ -288,12 +290,22 @@ function Label({
   children: ReactNode
 }) {
   return (
-    <Rot l={l} t={t} w={w} h={h} deg={deg}>
+    <Rot l={l} t={t} w={w} h={h} deg={deg} className="pointer-events-none">
       <p
-        className="font-[family-name:var(--font-cabinet)] font-medium leading-normal text-chitkala-red"
+        className="relative font-[family-name:var(--font-cabinet)] font-medium leading-normal text-chitkala-red"
         style={{ width: u(tw), fontSize: u(39.56) }}
       >
-        {children}
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 select-none text-white"
+          style={{
+            WebkitTextStroke: `${u(22)} #FFFFFF`,
+            paintOrder: 'stroke fill',
+          }}
+        >
+          {children}
+        </span>
+        <span className="relative">{children}</span>
       </p>
     </Rot>
   )
@@ -515,7 +527,7 @@ export function VatsalyaPage() {
             alt="Envelope"
           />
           
-          <Label l={595} t={3774.545} w={299.7} h={69.418} deg={-4.16} tw={297}>
+          <Label l={595} t={3825} w={299.7} h={69.418} deg={-4.16} tw={297}>
             Trifold brochure
           </Label>
           <HoverGifMock

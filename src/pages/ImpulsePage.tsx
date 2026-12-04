@@ -184,7 +184,7 @@ export function ImpulsePage() {
       <ProjectNavbar />
 
       <div className="impulse-page mx-auto w-full max-w-[1920px] bg-white">
-        <div className="relative w-full overflow-x-clip" style={{ height: u(6741) }}>
+        <div className="relative w-full overflow-x-clip" style={{ height: u(4420) }}>
           <div className="absolute inset-x-0 top-0 w-full" style={{ height: u(720) }}>
             <img
               src={`${a}/hero.png`}
@@ -237,14 +237,14 @@ export function ImpulsePage() {
               captionStyle={{ fontSize: u(18.5), color: ink }}
             />
           </Pos>
-          <T l={895} t={1524} w={239} h={48} color={red}>
+          <T l={1090} t={1524} w={239} h={48} color={red}>
             Vows & Wows
           </T>
           <EventCopy
-            l={895}
+            l={1090}
             t={1620}
             heading="Vows & Wows – 12 Years of Impulse"
-            copy={`Impulse brought the name and theme; we brought the celebrations to life! Rooted in Indian traditions and dressed in festive charm, Vows & Wows became a complete visual experience crafted by Studio Chitkala. From conceptualising the event identity and designing the logo, invitations, banners and standees to creating playful cutouts and a bespoke doli-inspired photo station, we took the theme from an idea   to   an   experience ,  giving   every   little   detail  its   own  festive   touch.
+            copy={`Impulse brought the name and theme; we brought the celebrations to life! Rooted in Indian traditions and dressed in festive charm, Vows & Wows became a complete visual experience crafted by Studio Chitkala. From conceptualising the event identity and designing the logo, invitations, banners and standees to creating playful cutouts and a bespoke doli-inspired photo station, we took the theme from an idea to an experience, giving every little detail its own festive touch.
 
 A celebration of 12 years, wrapped in tradition, creativity and plenty of wows. Here's to many more!`}
           />
@@ -277,11 +277,11 @@ A little snow, a lot of colour and plenty of festive spirit!`}
               className="absolute inset-0 size-full object-cover"
             />
           </Pos>
-          <T l={895} t={2668} w={302} h={48} color={red}>
+          <T l={1090} t={2668} w={302} h={48} color={red}>
             Condom Connect
           </T>
           <EventCopy
-            l={895}
+            l={1090}
             t={2764}
             heading="Condom Connect – An International Condom Day Event"
             copy={`Breaking the awkwardness, one conversation at a time! Condom Connect was designed as an engaging, youth-friendly event around sexual health awareness and safe practices. Studio Chitkala brought the concept to life with a playful visual identity, bold typography, colourful illustrations and an energetic event creative that made an important conversation feel more approachable.
@@ -310,35 +310,10 @@ From the first announcement to the final visual details, we made sure the spotli
           <Pos l={203} t={3967} w={501} h={164}>
             <img src={`${a}/baatein-logo.png`} alt="Baatein" className="absolute inset-0 size-full object-cover" />
           </Pos>
-          <T l={895} t={3812} w={239} h={48} color={red}>
+          <T l={1090} t={3812} w={239} h={48} color={red}>
             Baatein
           </T>
-          <EventCopy l={895} t={3927} />
-          
-          <Pos l={80} t={4425} w={1760} h={860}>
-            {[
-              { l: 0, t: 0, w: 560, h: 580 },
-              { l: 588, t: 0, w: 560, h: 330 },
-              { l: 1176, t: 0, w: 584, h: 330 },
-              { l: 0, t: 608, w: 560, h: 252 },
-              { l: 588, t: 358, w: 372, h: 502 },
-              { l: 988, t: 358, w: 372, h: 502 },
-              { l: 1388, t: 358, w: 372, h: 502 },
-            ].map((b) => (
-              <div
-                key={`${b.l}-${b.t}`}
-                className="absolute bg-white"
-                style={{
-                  left: u(b.l),
-                  top: u(b.t),
-                  width: u(b.w),
-                  height: u(b.h),
-                  border: '2px solid #FF6BB5',
-                  borderRadius: u(28),
-                }}
-              />
-            ))}
-          </Pos>
+          <EventCopy l={1090} t={3927} />
         </div>
       </div>
 
