@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type SyntheticEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Footer } from '../components/Footer'
 import { ProjectNavbar } from '../components/project-detail/ProjectNavbar'
@@ -123,6 +123,150 @@ function Mock({
         <FillImg src={src} alt={alt} />
       </div>
     </Rot>
+  )
+}
+
+function HoverGifMock({
+  l,
+  t,
+  w,
+  h,
+  iw,
+  ih,
+  deg,
+  pngSrc,
+  gifSrc,
+  gifScale = 1,
+  gifDeg = 0,
+  gifDx = 0,
+  gifDy = 0,
+  alt,
+}: {
+  l: number
+  t: number
+  w: number
+  h: number
+  iw: number
+  ih: number
+  deg: number
+  pngSrc: string
+  gifSrc: string
+  gifScale?: number
+  gifDeg?: number
+  gifDx?: number
+  gifDy?: number
+  alt: string
+}) {
+  const [hovered, setHovered] = useState(false)
+  const [gifReady, setGifReady] = useState(false)
+  const [activeGifUrl, setActiveGifUrl] = useState<string>(gifSrc)
+  const blobRef = useRef<Blob | null>(null)
+  const hoveredRef = useRef(false)
+
+  // Preload GIF into memory so hover always restarts cleanly from Frame 0 without network lag
+  useEffect(() => {
+    let cancelled = false
+    fetch(gifSrc)
+      .then((res) => (res.ok ? res.blob() : null))
+      .then((blob) => {
+        if (!cancelled && blob) {
+          blobRef.current = blob
+        }
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [gifSrc])
+
+  // Revoke previous object URL on change/unmount
+  useEffect(() => {
+    return () => {
+      if (activeGifUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(activeGifUrl)
+      }
+    }
+  }, [activeGifUrl])
+
+  const handleMouseEnter = () => {
+    hoveredRef.current = true
+    setHovered(true)
+    if (blobRef.current) {
+      // Wait for decoded onLoad before hiding PNG so the background never flashes through
+      setGifReady(false)
+      setActiveGifUrl(URL.createObjectURL(blobRef.current))
+    } else {
+      setGifReady(true)
+    }
+  }
+
+  const handleMouseLeave = () => {
+    hoveredRef.current = false
+    setHovered(false)
+    setGifReady(false)
+  }
+
+  const handleGifLoad = (e: SyntheticEvent<HTMLImageElement>) => {
+    const img = e.currentTarget
+    const finalize = () => {
+      requestAnimationFrame(() => {
+        if (hoveredRef.current) {
+          setGifReady(true)
+        }
+      })
+    }
+
+    if (typeof img.decode === 'function') {
+      img.decode().then(finalize).catch(finalize)
+    } else {
+      finalize()
+    }
+  }
+
+  const showGif = hovered && gifReady
+
+  return (
+    <Pos
+      l={l}
+      t={t}
+      w={w}
+      h={h}
+      className="flex items-center justify-center cursor-pointer"
+    >
+      <div
+        className="relative flex size-full items-center justify-center"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        {/* Default rotated PNG — remains solid until GIF is decoded & painted on top */}
+        <div
+          className={`relative flex-none ${showGif ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+          style={{
+            width: u(iw),
+            height: u(ih),
+            transform: `rotate(${deg}deg)`,
+            filter: 'drop-shadow(4px 4px 10px rgba(167, 23, 20, 0.5))',
+          }}
+        >
+          <FillImg src={pngSrc} alt={alt} />
+        </div>
+
+        {/* Hover GIF aligned pixel-for-pixel with default PNG */}
+        <img
+          src={activeGifUrl}
+          alt={alt}
+          onLoad={handleGifLoad}
+          className={`pointer-events-none absolute z-10 h-auto max-w-none shrink-0 ${
+            showGif ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={{
+            width: `${gifScale * 100}%`,
+            transform: `translate(${gifDx}%, ${gifDy}%) rotate(${gifDeg}deg)`,
+            filter: 'drop-shadow(4px 4px 10px rgba(167, 23, 20, 0.5))',
+          }}
+        />
+      </div>
+    </Pos>
   )
 }
 
@@ -305,67 +449,106 @@ export function VatsalyaPage() {
               <Label l={1255.858} t={3227} w={242.085} h={67.054} deg={4.61} tw={239}>
                 Visiting Card
               </Label>
-          <Pos l={1071.837} t={2770} w={735.559} h={476.221} className="flex items-center justify-center">
-            <img
-              src={`${a}/VC.gif`}
-              alt="Visiting Card"
-              className="block w-full h-auto"
-              style={{ filter: 'drop-shadow(4px 4px 10px rgba(167, 23, 20, 0.5))' }}
-            />
-          </Pos>
+          <HoverGifMock
+            l={1071.837}
+            t={2770}
+            w={735.559}
+            h={476.221}
+            iw={704}
+            ih={421}
+            deg={4.61}
+            pngSrc={`${a}/visiting-card.png`}
+            gifSrc={`${a}/VC.gif`}
+            gifScale={0.95}
+            gifDeg={4.5}
+            gifDy={1.68}
+            alt="Visiting Card"
+          />
           <Label l={628} t={2779.208} w={242.085} h={67.054} deg={-4.61} tw={239}>
             Envelope
           </Label>
-          <Pos l={184} t={4283.499} w={822.354} h={627.14} className="flex items-center justify-center">
-            <img
-              src={`${a}/Space-theme-certificate.gif`}
-              alt="Space Theme Certificate"
-              className="block w-full h-auto"
-              style={{ filter: 'drop-shadow(4px 4px 10px rgba(167, 23, 20, 0.5))' }}
-            />
-          </Pos>
+          <HoverGifMock
+            l={184}
+            t={4283.499}
+            w={822.354}
+            h={627.14}
+            iw={779.358}
+            ih={566.333}
+            deg={-4.61}
+            pngSrc={`${a}/space-certificate.png`}
+            gifSrc={`${a}/Space-theme-certificate.gif`}
+            gifScale={1}
+            gifDeg={-4.61}
+            alt="Space Theme Certificate"
+          />
           <Label l={422} t={4890.963} w={437.451} h={82.807} deg={-4.61} tw={435}>
             Space Theme Certificate
           </Label>
-          <Pos l={365.536} t={3267.67} w={670.464} h={551.946} className="flex items-center justify-center">
-            <img
-              src={`${a}/open-Trifold.gif`}
-              alt="Open trifold brochure"
-              className="block w-full h-auto"
-              style={{ filter: 'drop-shadow(4px 4px 10px rgba(167, 23, 20, 0.5))' }}
-            />
-          </Pos>
-          <Pos l={178} t={2265} w={1024.798} h={618} className="flex items-center justify-center">
-            <img
-              src={`${a}/Envolope.gif`}
-              alt="Envelope"
-              className="block w-full h-auto"
-              style={{ filter: 'drop-shadow(4px 4px 10px rgba(167, 23, 20, 0.5))' }}
-            />
-          </Pos>
+          <HoverGifMock
+            l={365.536}
+            t={3267.67}
+            w={670.464}
+            h={551.946}
+            iw={613.018}
+            ih={475.038}
+            deg={-7.6}
+            pngSrc={`${a}/open-trifold.png`}
+            gifSrc={`${a}/open-Trifold.gif`}
+            gifScale={1.12}
+            gifDeg={-8}
+            gifDx={-3.58}
+            gifDy={1.45}
+            alt="Open trifold brochure"
+          />
+          <HoverGifMock
+            l={178}
+            t={2310.73}
+            w={1024.798}
+            h={526.281}
+            iw={992}
+            ih={448}
+            deg={-4.61}
+            pngSrc={`${a}/envelope.png`}
+            gifSrc={`${a}/Envolope.gif`}
+            gifScale={1.06}
+            gifDeg={0.5}
+            alt="Envelope"
+          />
           
           <Label l={595} t={3774.545} w={299.7} h={69.418} deg={-4.16} tw={297}>
             Trifold brochure
           </Label>
-          <Pos l={1002.945} t={3635} w={826.874} h={647.458} className="flex items-center justify-center">
-            <img
-              src={`${a}/Birthday-Theme-Card.gif`}
-              alt="Birthday Card"
-              className="block w-full h-auto"
-              style={{ filter: 'drop-shadow(4px 4px 10px rgba(167, 23, 20, 0.5))' }}
-            />
-          </Pos>
+          <HoverGifMock
+            l={1002.945}
+            t={3635}
+            w={826.874}
+            h={647.458}
+            iw={786}
+            ih={592}
+            deg={4.16}
+            pngSrc={`${a}/birthday-card.png`}
+            gifSrc={`${a}/Birthday-Theme-Card.gif`}
+            gifScale={0.98}
+            alt="Birthday Card"
+          />
           <Label l={1259.919} t={4296.729} w={299.7} h={69.418} deg={4.16} tw={297}>
             Birthday Card
           </Label>
-          <Pos l={871.22} t={4851} w={855.072} h={639.588} className="flex items-center justify-center">
-            <img
-              src={`${a}/House-Theme-Certificate.gif`}
-              alt="House Theme Certificate"
-              className="block w-full h-auto"
-              style={{ filter: 'drop-shadow(4px 4px 10px rgba(167, 23, 20, 0.5))' }}
-            />
-          </Pos>
+          <HoverGifMock
+            l={871.22}
+            t={4851}
+            w={855.072}
+            h={639.588}
+            iw={815}
+            ih={582}
+            deg={4.16}
+            pngSrc={`${a}/house-certificate.png`}
+            gifSrc={`${a}/House-Theme-Certificate.gif`}
+            gifScale={1.01}
+            gifDeg={4}
+            gifDy={2.5}
+            alt="House Theme Certificate"
+          />
 
           <Pos l={178} t={5064} w={358} h={607} className="opacity-30">
             <FillImg src={`${a}/tree.png`} alt="" />
