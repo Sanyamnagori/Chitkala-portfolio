@@ -538,19 +538,19 @@ export function VatsalyaPage() {
                 Trifold brochure
               </Label>
               <HoverGifMock
-                l={1002.945}
-                t={3750}
-                w={826.874}
-                h={647.458}
-                iw={786}
-                ih={592}
+                l={1065}
+                t={3790}
+                w={702.84}
+                h={550.34}
+                iw={668.1}
+                ih={503.2}
                 deg={4.16}
                 pngSrc={`${a}/birthday-card.png`}
                 gifSrc={`${a}/Birthday-Theme-Card.gif`}
                 gifScale={0.98}
                 alt="Birthday Card"
               />
-              <Label l={1259.919} t={4412} w={299.7} h={69.418} deg={4.16} tw={297}>
+              <Label l={1265} t={4355} w={299.7} h={69.418} deg={4.16} tw={297}>
                 Birthday Card
               </Label>
               <HoverGifMock
@@ -576,12 +576,12 @@ export function VatsalyaPage() {
                 <FillImg src={`${a}/sun-cloud.png`} alt="" />
               </Pos>
               <Mock
-                l={1240.609}
-                t={4437}
-                w={484.008}
-                h={302.788}
-                iw={459.881}
-                ih={256.457}
+                l={1310}
+                t={4540}
+                w={338.8}
+                h={211.95}
+                iw={321.9}
+                ih={179.5}
                 deg={5.96}
                 src={`${a}/star.png`}
                 alt=""
@@ -635,8 +635,8 @@ export function VatsalyaPage() {
                 opacity={0.3}
               />
               <Mock
-                l={538.843}
-                t={2881.919}
+                l={300}
+                t={2875}
                 w={270.843}
                 h={235.425}
                 iw={228}

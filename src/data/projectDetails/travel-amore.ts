@@ -19,7 +19,7 @@ export const travelAmoreDetail: ProjectDetailContent = {
     scope: 'Logo, Visual Identity, Social Media',
   },
   quote: {
-    graphic: `${assetBase}/sanskrit-quote.svg`,
+    graphic: `${assetBase}/Group 9.png`,
     text: 'Those who wish to seek virtues travel the entire world.',
     attribution: '~ Panchatantra',
   },

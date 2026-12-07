@@ -52,9 +52,9 @@ export function ProjectNavbar() {
           {/* Left: Logo */}
           <Link to="/" className="flex flex-col items-start justify-center" onClick={() => setIsMenuOpen(false)}>
             <img
-              src="/assets/logo-header.svg"
-              alt="Chitkala"
-              className="h-[28px] w-auto"
+              src={`/assets/${encodeURI('Studio Chitkala Wordmark with tagline(vermilion color).png')}`}
+              alt="Studio Chitkala — Where Thought Finds Form"
+              className="h-[44px] w-auto object-contain"
             />
           </Link>
 
