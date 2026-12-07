@@ -504,12 +504,12 @@ export function VatsalyaPage() {
                 Space Theme Certificate
               </Label>
               <HoverGifMock
-                l={365.536}
-                t={3267.67}
-                w={670.464}
-                h={551.946}
-                iw={670.464}
-                ih={518.74}
+                l={298.5}
+                t={3210}
+                w={804.557}
+                h={662.335}
+                iw={804.557}
+                ih={622.488}
                 deg={0}
                 pngSrc={`${a}/${encodeURI('Trifold Brochure.png')}`}
                 gifSrc={`${a}/open-Trifold.gif`}
@@ -534,7 +534,7 @@ export function VatsalyaPage() {
                 alt="Envelope"
               />
 
-              <Label l={595} t={3825} w={299.7} h={69.418} deg={-4.16} tw={297}>
+              <Label l={595} t={3880} w={299.7} h={69.418} deg={-4.16} tw={297}>
                 Trifold brochure
               </Label>
               <HoverGifMock
