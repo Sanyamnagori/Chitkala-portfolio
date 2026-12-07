@@ -45,26 +45,30 @@ export function DivyaJyotPage() {
     <div className="min-h-screen w-full bg-white">
       <ProjectNavbar />
 
-      <div className="dj-page mx-auto w-full max-w-[1920px]">
-        <section className="relative w-full">
-          <img
-            src={`${assets}/hero.png`}
-            alt="Divya Jyot"
-            className="block h-auto w-full"
-          />
+      {/* Full-bleed Hero */}
+      <section className="relative w-full">
+        <img
+          src={`${assets}/hero.png`}
+          alt="Divya Jyot"
+          className="block h-auto w-full object-cover"
+        />
 
+        <div className="pointer-events-none absolute inset-0 mx-auto w-full max-w-[1920px]">
           <h1
             className="absolute font-[family-name:var(--font-cabinet)] font-bold text-[#2D2D2D]"
             style={{
               left: 'calc(80 / 1920 * 100%)',
               top: 'calc(622 / 720 * 100%)',
-              fontSize: 'calc(64 / 1920 * 100cqw)',
+              fontSize: 'clamp(28px, 3.333vw, 64px)',
               lineHeight: 1.2,
             }}
           >
             Divya Jyot
           </h1>
-        </section>
+        </div>
+      </section>
+
+      <div className="dj-page mx-auto w-full max-w-[1920px]">
 
         <section
           className="grid"

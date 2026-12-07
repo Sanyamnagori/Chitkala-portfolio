@@ -180,12 +180,20 @@ export function ImpulsePage() {
   }, [])
 
   return (
-    <div className="min-h-screen w-full bg-white">
+    <div className="min-h-screen w-full overflow-x-clip bg-white">
       <ProjectNavbar />
 
       <div className="impulse-page mx-auto w-full max-w-[1920px] bg-white">
-        <div className="relative w-full overflow-x-clip" style={{ height: u(4420) }}>
-          <div className="absolute inset-x-0 top-0 w-full" style={{ height: u(720) }}>
+        <div className="relative w-full" style={{ height: u(4420) }}>
+          <div
+            className="absolute top-0"
+            style={{
+              left: '50%',
+              width: '100vw',
+              transform: 'translateX(-50%)',
+              height: u(720),
+            }}
+          >
             <img
               src={`${a}/hero.png`}
               alt="Impulse New Delhi"

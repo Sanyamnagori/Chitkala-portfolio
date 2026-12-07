@@ -110,13 +110,11 @@ body {
 .vi-page {
   container-type: inline-size;
   container-name: vi;
-  overflow-x: clip;
 }
 
 .impulse-page {
   container-type: inline-size;
   container-name: impulse;
-  overflow-x: clip;
 }
 
 .responsive-footer-logo {

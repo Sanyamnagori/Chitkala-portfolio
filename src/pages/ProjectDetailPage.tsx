@@ -82,10 +82,10 @@ export function ProjectDetailPage() {
       {/* Navbar */}
       <ProjectNavbar />
 
-      <div className="ta-page mx-auto w-full max-w-[1920px]">
-      {/* 1. Hero Cover & Title */}
+      {/* 1. Hero Cover & Title (Full-bleed across ultrawide screens) */}
       <ProjectDetailHero content={content.hero} />
 
+      <div className="ta-page mx-auto w-full max-w-[1920px]">
       {/* 2. Project Meta & Essence */}
       <ProjectDetailMeta content={content.meta} />
 
